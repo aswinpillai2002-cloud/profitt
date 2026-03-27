@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accounting Dashboard</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+
+<div class="container mx-auto p-6">
+  <h1 class="text-3xl font-bold text-center mb-6">Accounting Dashboard</h1>
+
+  <!-- Input Section -->
+  <div class="bg-white p-4 rounded shadow mb-6">
+    <h2 class="text-xl font-semibold mb-4">Add Transaction</h2>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <input id="desc" type="text" placeholder="Description" class="border p-2 rounded">
+      <input id="amount" type="number" placeholder="Amount" class="border p-2 rounded">
+      <select id="type" class="border p-2 rounded">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <button onclick="addTransaction()" class="bg-blue-500 text-white p-2 rounded">Add</button>
+    </div>
+  </div>
+
+  <!-- Tables -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- Receipts & Payments -->
+    <div class="bg-white p-4 rounded shadow">
+      <h2 class="text-xl font-semibold mb-4">Receipts & Payments</h2>
+      <table class="w-full text-left">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody id="rpTable"></tbody>
+      </table>
+    </div>
+
+    <!-- Profit & Loss -->
+    <div class="bg-white p-4 rounded shadow">
+      <h2 class="text-xl font-semibold mb-4">Profit & Loss</h2>
+      <p id="profit" class="text-lg font-bold"></p>
+    </div>
+
+  </div>
+
+  <!-- Balance Sheet -->
+  <div class="bg-white p-4 rounded shadow mt-6">
+    <h2 class="text-xl font-semibold mb-4">Balance Sheet</h2>
+    <p id="assets">Assets: 0</p>
+    <p id="liabilities">Liabilities: 0</p>
+  </div>
+</div>
+
+<script>
+let transactions = [];
+
+function addTransaction() {
+  const desc = document.getElementById('desc').value;
+  const amount = parseFloat(document.getElementById('amount').value);
+  const type = document.getElementById('type').value;
+
+  if (!desc || !amount) return alert("Enter valid data");
+
+  transactions.push({ desc, amount, type });
+  render();
+}
+
+function render() {
+  const table = document.getElementById('rpTable');
+  table.innerHTML = '';
+
+  let income = 0;
+  let expense = 0;
+
+  transactions.forEach(t => {
+    const row = `<tr>
+      <td>${t.desc}</td>
+      <td>${t.amount}</td>
+    </tr>`;
+    table.innerHTML += row;
+
+    if (t.type === 'income') income += t.amount;
+    else expense += t.amount;
+  });
+
+  const profit = income - expense;
+
+  document.getElementById('profit').innerText = "Profit: " + profit;
+  document.getElementById('assets').innerText = "Assets: " + income;
+  document.getElementById('liabilities').innerText = "Liabilities: " + expense;
+}
+</script>
+
+</body>
+</html>
